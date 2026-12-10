@@ -2,23 +2,25 @@ using UnityEngine;
 using UnityEngine.Events;
 
 /// <summary>
-/// One-tap stacker loop. Replace art/theme freely; keep the break points for ads.
-/// Drop a Block prefab (SpriteRenderer + BoxCollider2D) into movingBlock.
+/// One-tap stacker loop. Tunables come from distant product JSON.
 /// </summary>
 public class StackerController : MonoBehaviour
 {
     [SerializeField] private Transform movingBlock;
-    [SerializeField] private float startWidth = 2.4f;
-    [SerializeField] private float moveRange = 2.2f;
-    [SerializeField] private float baseSpeed = 2.2f;
-    [SerializeField] private float speedStep = 0.08f;
-    [SerializeField] private float perfectTolerance = 0.08f;
     [SerializeField] private Transform cameraTarget;
-    [SerializeField] private float cameraLerp = 8f;
 
     [Header("Events")]
     public UnityEvent<int> onScoreChanged;
     public UnityEvent onGameOver;
+
+    private float startWidth = 2.4f;
+    private float moveRange = 2.2f;
+    private float baseSpeed = 2.2f;
+    private float speedStep = 0.08f;
+    private float perfectTolerance = 0.08f;
+    private float blockStepY = 0.55f;
+    private float cameraOffsetY = 1.5f;
+    private float cameraLerp = 8f;
 
     private float currentWidth;
     private float speed;
@@ -27,9 +29,46 @@ public class StackerController : MonoBehaviour
     private bool waitingForInput = true;
     private Vector3 lastStackCenter;
     private float lastStackWidth;
+    private bool configBound;
+
+    private void OnEnable()
+    {
+        if (ProductConfigService.Instance != null)
+        {
+            ProductConfigService.Instance.OnConfigReady += ApplyConfig;
+        }
+        if (ProductConfigService.Config != null)
+        {
+            ApplyConfig(ProductConfigService.Config);
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (ProductConfigService.Instance != null)
+        {
+            ProductConfigService.Instance.OnConfigReady -= ApplyConfig;
+        }
+    }
 
     private void Start()
     {
+        if (!configBound) ResetRound();
+    }
+
+    private void ApplyConfig(ProductConfig config)
+    {
+        if (config?.game == null) return;
+        startWidth = config.game.startWidth;
+        moveRange = config.game.moveRange;
+        baseSpeed = config.game.baseSpeed;
+        speedStep = config.game.speedStep;
+        perfectTolerance = config.game.perfectTolerance;
+        blockStepY = config.game.blockStepY;
+        cameraOffsetY = config.game.cameraOffsetY;
+        cameraLerp = config.game.cameraLerp;
+        configBound = true;
+        ThemeColors.ApplyToCamera(Camera.main, config);
         ResetRound();
     }
 
@@ -50,7 +89,7 @@ public class StackerController : MonoBehaviour
 
         if (cameraTarget != null)
         {
-            var desired = new Vector3(0f, lastStackCenter.y + 1.5f, cameraTarget.position.z);
+            var desired = new Vector3(0f, lastStackCenter.y + cameraOffsetY, cameraTarget.position.z);
             cameraTarget.position = Vector3.Lerp(
                 cameraTarget.position,
                 desired,
@@ -95,8 +134,7 @@ public class StackerController : MonoBehaviour
         onScoreChanged?.Invoke(score);
         speed = baseSpeed + score * speedStep;
 
-        // Next floating block sits one step higher.
-        movingBlock.position = new Vector3(0f, lastStackCenter.y + 0.55f, 0f);
+        movingBlock.position = new Vector3(0f, lastStackCenter.y + blockStepY, 0f);
         movingBlock.localScale = new Vector3(currentWidth, movingBlock.localScale.y, 1f);
         waitingForInput = true;
     }
@@ -106,10 +144,11 @@ public class StackerController : MonoBehaviour
         alive = false;
         waitingForInput = false;
         onGameOver?.Invoke();
-        // Natural break for interstitial.
         if (MaxAdsBootstrap.Instance != null)
         {
-            MaxAdsBootstrap.Instance.TryShowInterstitial("stacker_game_over");
+            var placement = ProductConfigService.Config?.ads?.placements?.interstitialOnGameOver
+                ?? "stacker_game_over";
+            MaxAdsBootstrap.Instance.TryShowInterstitial(placement);
         }
     }
 
@@ -121,17 +160,19 @@ public class StackerController : MonoBehaviour
             return;
         }
 
+        var placement = ProductConfigService.Config?.ads?.placements?.rewardedContinue
+            ?? "stacker_continue";
         MaxAdsBootstrap.Instance.TryShowRewarded(success =>
         {
             if (success) Revive();
-        }, "stacker_continue");
+        }, placement);
     }
 
     private void Revive()
     {
         alive = true;
         waitingForInput = true;
-        movingBlock.position = new Vector3(0f, lastStackCenter.y + 0.55f, 0f);
+        movingBlock.position = new Vector3(0f, lastStackCenter.y + blockStepY, 0f);
         movingBlock.localScale = new Vector3(lastStackWidth, movingBlock.localScale.y, 1f);
         currentWidth = lastStackWidth;
     }
@@ -150,7 +191,7 @@ public class StackerController : MonoBehaviour
         if (movingBlock != null)
         {
             movingBlock.localScale = new Vector3(startWidth, movingBlock.localScale.y, 1f);
-            movingBlock.position = new Vector3(0f, 0.55f, 0f);
+            movingBlock.position = new Vector3(0f, blockStepY, 0f);
         }
     }
 }

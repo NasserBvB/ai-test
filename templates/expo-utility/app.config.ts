@@ -1,37 +1,36 @@
 import type { ExpoConfig, ConfigContext } from "expo/config";
 import { DEFAULT_SKADNETWORK_IDENTIFIERS } from "@fumitakayamada/expo-applovin-max";
+import product from "./config/product.json";
 
 /**
- * Replace the placeholder values before a store build.
- * AppLovin SDK key: Account → General → Keys
- * Ad unit IDs: MAX → Ad Units
- * AdMob app IDs: only required when "google" is in networks
+ * Build-time config stays distant: read product JSON + env.
+ * Runtime theme/copy/gameplay come from the same JSON (and optional remote URL).
  */
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
-  name: "Expo Utility Template",
-  slug: "expo-utility",
-  version: "1.0.0",
-  orientation: "portrait",
+  name: product.app.displayName,
+  slug: product.app.slug,
+  version: product.app.version,
+  orientation: product.app.orientation as ExpoConfig["orientation"],
   icon: "./assets/icon.png",
   userInterfaceStyle: "light",
   newArchEnabled: true,
-  scheme: "expo-utility",
+  scheme: product.app.scheme,
   splash: {
     image: "./assets/splash-icon.png",
     resizeMode: "contain",
-    backgroundColor: "#0B1F1A",
+    backgroundColor: product.theme.colors.background,
   },
   ios: {
     supportsTablet: true,
-    bundleIdentifier: "com.example.expoutility",
+    bundleIdentifier: product.app.bundleIdIos,
   },
   android: {
     adaptiveIcon: {
       foregroundImage: "./assets/adaptive-icon.png",
-      backgroundColor: "#0B1F1A",
+      backgroundColor: product.theme.colors.background,
     },
-    package: "com.example.expoutility",
+    package: product.app.bundleIdAndroid,
     edgeToEdgeEnabled: true,
   },
   web: {
@@ -43,11 +42,13 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     [
       "@fumitakayamada/expo-applovin-max",
       {
-        // Opt in only to networks you actually enable in the MAX dashboard.
-        networks: ["google", "meta", "unity", "mintegral", "liftoff", "pangle"],
-        // Required when "google" is listed. Replace before a production build.
-        admobAppIdAndroid: "ca-app-pub-xxxxxxxx~yyyyyyyy",
-        admobAppIdIOS: "ca-app-pub-xxxxxxxx~zzzzzzzz",
+        networks: product.build.mediationNetworks,
+        admobAppIdAndroid:
+          process.env.EXPO_PUBLIC_ADMOB_APP_ID_ANDROID ||
+          product.build.admobAppIdAndroid,
+        admobAppIdIOS:
+          process.env.EXPO_PUBLIC_ADMOB_APP_ID_IOS ||
+          product.build.admobAppIdIos,
         skAdNetworkItems: DEFAULT_SKADNETWORK_IDENTIFIERS,
       },
     ],
@@ -56,7 +57,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     typedRoutes: true,
   },
   extra: {
-    // Prefer EXPO_PUBLIC_* env vars at runtime; these are fallbacks for local work.
+    productConfigUrl:
+      process.env.EXPO_PUBLIC_PRODUCT_CONFIG_URL || product.remote.configUrl,
     applovinSdkKey: process.env.EXPO_PUBLIC_APPLOVIN_SDK_KEY ?? "",
     interstitialAdUnitIdAndroid:
       process.env.EXPO_PUBLIC_INTERSTITIAL_AD_UNIT_ID_ANDROID ?? "",
@@ -70,11 +72,11 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       process.env.EXPO_PUBLIC_BANNER_AD_UNIT_ID_ANDROID ?? "",
     bannerAdUnitIdIos: process.env.EXPO_PUBLIC_BANNER_AD_UNIT_ID_IOS ?? "",
     privacyPolicyUrl:
-      process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ??
-      "https://example.com/privacy",
+      process.env.EXPO_PUBLIC_PRIVACY_POLICY_URL ||
+      product.legal.privacyPolicyUrl,
     termsOfServiceUrl:
-      process.env.EXPO_PUBLIC_TERMS_OF_SERVICE_URL ??
-      "https://example.com/terms",
+      process.env.EXPO_PUBLIC_TERMS_OF_SERVICE_URL ||
+      product.legal.termsOfServiceUrl,
     eas: {
       projectId: process.env.EAS_PROJECT_ID,
     },

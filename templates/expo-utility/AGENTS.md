@@ -1,7 +1,7 @@
 # Expo utility template notes
 
-- Routes live in `src/app`. Screen bodies live in `src/screens`.
-- AppLovin helpers: `src/ads/max.ts` and `src/constants/ads.ts`.
-- Never show an interstitial on every tap. Use session/level breaks. Rewarded ads are opt-in only.
-- Expo Go cannot load `react-native-applovin-max`. Use a development build (`eas.json` profile `development`).
-- Replace the focus timer product UI; keep the ads module.
+- Routes in `src/app`. Screens in `src/screens`.
+- Do not hardcode theme, copy, timings, or ad placements — edit `config/product.json` or remote config.
+- Shared UI: `src/components`. Shared utils: `src/utils`. Theme: `src/theme`.
+- AppLovin: `src/ads/max.ts`. Initialize only after product config resolves.
+- Expo Go cannot load `react-native-applovin-max` — use a development build.
