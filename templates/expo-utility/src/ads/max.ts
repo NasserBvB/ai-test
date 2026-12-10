@@ -133,11 +133,19 @@ export async function showInterstitial(placement = "session_complete") {
  * Show a rewarded ad only when the user opts in.
  * Resolves true if the reward callback fires.
  */
-export function showRewarded(placement = "bonus_tip"): Promise<boolean> {
+export async function showRewarded(
+  placement = "bonus_tip",
+): Promise<boolean> {
   const adUnitId = adsConfig.rewardedAdUnitId;
-  if (!initialized || !adUnitId) return Promise.resolve(false);
+  if (!initialized || !adUnitId) return false;
 
-  return new Promise(async (resolve) => {
+  const ready = await RewardedAd.isAdReady(adUnitId);
+  if (!ready) {
+    RewardedAd.loadAd(adUnitId);
+    return false;
+  }
+
+  return new Promise((resolve) => {
     let settled = false;
     const finish = (value: boolean) => {
       if (settled) return;
@@ -147,13 +155,6 @@ export function showRewarded(placement = "bonus_tip"): Promise<boolean> {
       RewardedAd.removeAdFailedToDisplayEventListener();
       resolve(value);
     };
-
-    const ready = await RewardedAd.isAdReady(adUnitId);
-    if (!ready) {
-      RewardedAd.loadAd(adUnitId);
-      finish(false);
-      return;
-    }
 
     RewardedAd.addAdReceivedRewardEventListener(() => finish(true));
     RewardedAd.addAdHiddenEventListener(() => finish(false));
