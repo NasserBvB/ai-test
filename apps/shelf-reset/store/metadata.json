@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-10",
+  "productId": "shelf-reset",
+  "platforms": {
+    "ios": {
+      "name": "Shelf Reset",
+      "subtitle": "Put each object back on the ri",
+      "bundleId": "com.nasserbvb.shelfreset",
+      "primaryCategory": "Games",
+      "secondaryCategory": "Puzzle",
+      "ageRating": "Everyone",
+      "promotionalText": "Put each object back on the right shelf.",
+      "description": "Put each object back on the right shelf.\n\nOriginal tidy/object-sort puzzle.\n\nBuilt as an original product. Name, art, and levels are ours \u2014 not a clone of any third-party title.\n\nFeatures:\n\u2022 Distant product config for theme and copy\n\u2022 Optional AppLovin MAX interstitial and rewarded ads\n\u2022 Offline-friendly core loop\n",
+      "keywords": "tidy,sort,shelf,organize,casual,puzzle",
+      "whatsNew": "Launch: put every object back on the right shelf.",
+      "supportUrl": "https://example.com/privacy",
+      "marketingUrl": "https://example.com/terms",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    },
+    "android": {
+      "title": "Shelf Reset",
+      "shortDescription": "Original tidy/object-sort puzzle.",
+      "fullDescription": "Put each object back on the right shelf.\n\nOriginal tidy/object-sort puzzle.\n\nOriginal gameplay and branding. Do not confuse with similarly themed charting titles \u2014 this app uses original art, levels, and naming.\n\n\u2022 Simple one-handed controls\n\u2022 Optional AppLovin ads at natural breaks\n\u2022 Configurable theme via remote/bundled product JSON\n",
+      "applicationId": "com.nasserbvb.shelfreset",
+      "category": "Games",
+      "contentRating": "Everyone",
+      "whatsNew": "Launch: put every object back on the right shelf.",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    }
+  },
+  "assets": {
+    "icon": "assets/icon.png",
+    "screenshotsDir": "store/screenshots",
+    "featureGraphic": "store/feature-graphic.png"
+  },
+  "copyright": "Original name, art, levels, and audio only. Do not copy third-party assets or trademarks.",
+  "ads": {
+    "sdk": "AppLovin MAX",
+    "placements": {
+      "interstitialOnSessionComplete": "shelf_room_complete",
+      "interstitialOnGameOver": "stacker_game_over",
+      "rewardedBonusTip": "shelf_hint",
+      "rewardedContinue": "stacker_continue"
+    }
+  }
+}

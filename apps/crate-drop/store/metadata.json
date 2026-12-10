@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-10",
+  "productId": "crate-drop",
+  "platforms": {
+    "ios": {
+      "name": "Crate Drop",
+      "subtitle": "Tap to drop crates. Climb the ",
+      "bundleId": "com.nasserbvb.cratedrop",
+      "primaryCategory": "Games",
+      "secondaryCategory": "Arcade",
+      "ageRating": "Everyone",
+      "promotionalText": "Tap to drop crates. Climb the tower.",
+      "description": "Tap to drop crates. Climb the tower.\n\nOne-tap stacking arcade with optional ads.\n\nBuilt as an original product. Name, art, and levels are ours \u2014 not a clone of any third-party title.\n\nFeatures:\n\u2022 Distant product config for theme and copy\n\u2022 Optional AppLovin MAX interstitial and rewarded ads\n\u2022 Offline-friendly core loop\n",
+      "keywords": "stack,tap,arcade,casual,crate,hypercasual",
+      "whatsNew": "Launch: one-tap crate stacking arcade.",
+      "supportUrl": "https://example.com/privacy",
+      "marketingUrl": "https://example.com/terms",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    },
+    "android": {
+      "title": "Crate Drop",
+      "shortDescription": "One-tap stacking arcade with optional ads.",
+      "fullDescription": "Tap to drop crates. Climb the tower.\n\nOne-tap stacking arcade with optional ads.\n\nOriginal gameplay and branding. Do not confuse with similarly themed charting titles \u2014 this app uses original art, levels, and naming.\n\n\u2022 Simple one-handed controls\n\u2022 Optional AppLovin ads at natural breaks\n\u2022 Configurable theme via remote/bundled product JSON\n",
+      "applicationId": "com.nasserbvb.cratedrop",
+      "category": "Games",
+      "contentRating": "Everyone",
+      "whatsNew": "Launch: one-tap crate stacking arcade.",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    }
+  },
+  "assets": {
+    "icon": "Unity project icon TBD",
+    "screenshotsDir": "store/screenshots",
+    "featureGraphic": "store/feature-graphic.png"
+  },
+  "copyright": "Original name, art, levels, and audio only. Do not copy third-party assets or trademarks.",
+  "ads": {
+    "sdk": "AppLovin MAX",
+    "placements": {
+      "interstitialOnSessionComplete": "focus_session_complete",
+      "interstitialOnGameOver": "crate_game_over",
+      "rewardedBonusTip": "focus_bonus_tip",
+      "rewardedContinue": "crate_continue"
+    }
+  }
+}

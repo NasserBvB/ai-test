@@ -1,0 +1,14 @@
+# Store assets
+
+Generated phone screenshots (1290×2796) and Play feature graphics live under each app's `store/` folder.
+
+| App | Screenshots | Metadata |
+| --- | --- | --- |
+| focus-utility | `apps/focus-utility/store/screenshots/` | `apps/focus-utility/store/LISTING.md` |
+| spice-pour | `apps/spice-pour/store/screenshots/` | `apps/spice-pour/store/LISTING.md` |
+| timber-clear | `apps/timber-clear/store/screenshots/` | `apps/timber-clear/store/LISTING.md` |
+| shelf-reset | `apps/shelf-reset/store/screenshots/` | `apps/shelf-reset/store/LISTING.md` |
+| numberlane-daily | `apps/numberlane-daily/store/screenshots/` | `apps/numberlane-daily/store/LISTING.md` |
+| crate-drop | `apps/crate-drop/store/screenshots/` | `apps/crate-drop/store/LISTING.md` |
+
+Artifact copies: `/opt/cursor/artifacts/store-screenshots/`.

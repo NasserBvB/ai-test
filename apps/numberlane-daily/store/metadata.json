@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-10",
+  "productId": "numberlane-daily",
+  "platforms": {
+    "ios": {
+      "name": "Numberlane Daily",
+      "subtitle": "One original number grid every",
+      "bundleId": "com.nasserbvb.numberlane",
+      "primaryCategory": "Games",
+      "secondaryCategory": "Puzzle",
+      "ageRating": "Everyone",
+      "promotionalText": "One original number grid every day.",
+      "description": "One original number grid every day.\n\nDaily number habit puzzle. Not affiliated with Wordle or NYT.\n\nBuilt as an original product. Name, art, and levels are ours \u2014 not a clone of any third-party title.\n\nFeatures:\n\u2022 Distant product config for theme and copy\n\u2022 Optional AppLovin MAX interstitial and rewarded ads\n\u2022 Offline-friendly core loop\n",
+      "keywords": "daily,number,puzzle,brain,habit,offline",
+      "whatsNew": "Launch: one original number-lane puzzle each day.",
+      "supportUrl": "https://example.com/privacy",
+      "marketingUrl": "https://example.com/terms",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    },
+    "android": {
+      "title": "Numberlane Daily",
+      "shortDescription": "Daily number habit puzzle. Not affiliated with Wordle or NYT.",
+      "fullDescription": "One original number grid every day.\n\nDaily number habit puzzle. Not affiliated with Wordle or NYT.\n\nOriginal gameplay and branding. Do not confuse with similarly themed charting titles \u2014 this app uses original art, levels, and naming.\n\n\u2022 Simple one-handed controls\n\u2022 Optional AppLovin ads at natural breaks\n\u2022 Configurable theme via remote/bundled product JSON\n",
+      "applicationId": "com.nasserbvb.numberlane",
+      "category": "Games",
+      "contentRating": "Everyone",
+      "whatsNew": "Launch: one original number-lane puzzle each day.",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    }
+  },
+  "assets": {
+    "icon": "assets/icon.png",
+    "screenshotsDir": "store/screenshots",
+    "featureGraphic": "store/feature-graphic.png"
+  },
+  "copyright": "Original name, art, levels, and audio only. Do not copy third-party assets or trademarks.",
+  "ads": {
+    "sdk": "AppLovin MAX",
+    "placements": {
+      "interstitialOnSessionComplete": "numberlane_day_complete",
+      "interstitialOnGameOver": "stacker_game_over",
+      "rewardedBonusTip": "numberlane_hint",
+      "rewardedContinue": "stacker_continue"
+    }
+  }
+}

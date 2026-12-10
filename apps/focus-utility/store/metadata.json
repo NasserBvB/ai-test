@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-10",
+  "productId": "focus-utility",
+  "platforms": {
+    "ios": {
+      "name": "Focus Utility",
+      "subtitle": "Short focus sessions with a cl",
+      "bundleId": "com.nasserbvb.focusutility",
+      "primaryCategory": "Productivity",
+      "secondaryCategory": "Health & Fitness",
+      "ageRating": "Everyone",
+      "promotionalText": "Short focus sessions with a clean timer.",
+      "description": "Short focus sessions with a clean timer.\n\nA simple focus timer with optional rewarded breaks.\n\nBuilt as an original product. Name, art, and levels are ours \u2014 not a clone of any third-party title.\n\nFeatures:\n\u2022 Distant product config for theme and copy\n\u2022 Optional AppLovin MAX interstitial and rewarded ads\n\u2022 Offline-friendly core loop\n",
+      "keywords": "focus,timer,pomodoro,productivity,concentration,ads",
+      "whatsNew": "First release with focus sessions and optional AppLovin ads.",
+      "supportUrl": "https://example.com/privacy",
+      "marketingUrl": "https://example.com/terms",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    },
+    "android": {
+      "title": "Focus Utility",
+      "shortDescription": "A simple focus timer with optional rewarded breaks.",
+      "fullDescription": "Short focus sessions with a clean timer.\n\nA simple focus timer with optional rewarded breaks.\n\nOriginal gameplay and branding.\n\n\u2022 Simple one-handed controls\n\u2022 Optional AppLovin ads at natural breaks\n\u2022 Configurable theme via remote/bundled product JSON\n",
+      "applicationId": "com.nasserbvb.focusutility",
+      "category": "Productivity",
+      "contentRating": "Everyone",
+      "whatsNew": "First release with focus sessions and optional AppLovin ads.",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    }
+  },
+  "assets": {
+    "icon": "assets/icon.png",
+    "screenshotsDir": "store/screenshots",
+    "featureGraphic": "store/feature-graphic.png"
+  },
+  "copyright": "Original name, art, levels, and audio only.",
+  "ads": {
+    "sdk": "AppLovin MAX",
+    "placements": {
+      "interstitialOnSessionComplete": "focus_session_complete",
+      "interstitialOnGameOver": "stacker_game_over",
+      "rewardedBonusTip": "focus_bonus_tip",
+      "rewardedContinue": "stacker_continue"
+    }
+  }
+}

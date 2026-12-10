@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-10",
+  "productId": "spice-pour",
+  "platforms": {
+    "ios": {
+      "name": "Spice Pour",
+      "subtitle": "Pour spices into matching jars",
+      "bundleId": "com.nasserbvb.spicepour",
+      "primaryCategory": "Games",
+      "secondaryCategory": "Puzzle",
+      "ageRating": "Everyone",
+      "promotionalText": "Pour spices into matching jars. Original casual tube-sort.",
+      "description": "Pour spices into matching jars. Original casual tube-sort.\n\nOffline spice-sorting puzzle with optional ads.\n\nBuilt as an original product. Name, art, and levels are ours \u2014 not a clone of any third-party title.\n\nFeatures:\n\u2022 Distant product config for theme and copy\n\u2022 Optional AppLovin MAX interstitial and rewarded ads\n\u2022 Offline-friendly core loop\n",
+      "keywords": "puzzle,sort,color,spice,casual,offline,relaxing",
+      "whatsNew": "Launch: original spice-pour tube sorting levels.",
+      "supportUrl": "https://example.com/privacy",
+      "marketingUrl": "https://example.com/terms",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    },
+    "android": {
+      "title": "Spice Pour",
+      "shortDescription": "Offline spice-sorting puzzle with optional ads.",
+      "fullDescription": "Pour spices into matching jars. Original casual tube-sort.\n\nOffline spice-sorting puzzle with optional ads.\n\nOriginal gameplay and branding. Do not confuse with similarly themed charting titles \u2014 this app uses original art, levels, and naming.\n\n\u2022 Simple one-handed controls\n\u2022 Optional AppLovin ads at natural breaks\n\u2022 Configurable theme via remote/bundled product JSON\n",
+      "applicationId": "com.nasserbvb.spicepour",
+      "category": "Games",
+      "contentRating": "Everyone",
+      "whatsNew": "Launch: original spice-pour tube sorting levels.",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    }
+  },
+  "assets": {
+    "icon": "assets/icon.png",
+    "screenshotsDir": "store/screenshots",
+    "featureGraphic": "store/feature-graphic.png"
+  },
+  "copyright": "Original name, art, levels, and audio only. Do not copy third-party assets or trademarks.",
+  "ads": {
+    "sdk": "AppLovin MAX",
+    "placements": {
+      "interstitialOnSessionComplete": "spice_level_complete",
+      "interstitialOnGameOver": "stacker_game_over",
+      "rewardedBonusTip": "spice_hint",
+      "rewardedContinue": "stacker_continue"
+    }
+  }
+}
