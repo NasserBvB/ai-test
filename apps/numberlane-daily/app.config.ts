@@ -9,6 +9,7 @@ import product from "./config/product.json";
 export default ({ config }: ConfigContext): ExpoConfig => ({
   ...config,
   name: product.app.displayName,
+  owner: "nassersetti",
   slug: product.app.slug,
   version: product.app.version,
   orientation: product.app.orientation as ExpoConfig["orientation"],
@@ -78,7 +79,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
       process.env.EXPO_PUBLIC_TERMS_OF_SERVICE_URL ||
       product.legal.termsOfServiceUrl,
     eas: {
-      projectId: process.env.EAS_PROJECT_ID,
+      projectId:
+        process.env.EAS_PROJECT_ID ??
+        "b8bdb9fc-789a-4ebd-a76e-54e1f976abb9",
     },
   },
 });
