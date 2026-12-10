@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "productId": "numberlane-daily",
+  "platform": "expo",
+  "remote": {
+    "configUrl": "",
+    "cacheTtlSeconds": 3600,
+    "timeoutMs": 4000,
+    "fallbackToBundled": true
+  },
+  "app": {
+    "displayName": "Numberlane Daily",
+    "slug": "numberlane-daily",
+    "version": "1.0.0",
+    "bundleIdIos": "com.nasserbvb.numberlane",
+    "bundleIdAndroid": "com.nasserbvb.numberlane",
+    "scheme": "numberlane",
+    "orientation": "portrait"
+  },
+  "brand": {
+    "name": "Numberlane Daily",
+    "tagline": "One original number grid every day.",
+    "storeShortDescription": "Daily number habit puzzle. Not affiliated with Wordle or NYT."
+  },
+  "theme": {
+    "colors": {
+      "background": "#0B1F1A",
+      "surface": "#143029",
+      "text": "#F4F7F5",
+      "muted": "#A7C0B6",
+      "accent": "#3DDC97",
+      "warning": "#F0C14A",
+      "danger": "#E85D5D",
+      "bannerBackground": "#000000"
+    },
+    "radii": {
+      "sm": 10,
+      "md": 14,
+      "lg": 20
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 36
+    },
+    "typography": {
+      "brandSize": 34,
+      "titleSize": 22,
+      "bodySize": 16,
+      "metaSize": 13,
+      "timerSize": 56
+    }
+  },
+  "copy": {
+    "start": "Play today",
+    "pause": "Pause",
+    "reset": "Reset",
+    "watchAdForBonus": "Watch ad for a hint",
+    "sessionsFinished": "{count} sessions finished",
+    "adsReady": "AppLovin MAX ready",
+    "adsInitializing": "Initializing ads\u2026",
+    "openDebugger": "Open mediation debugger",
+    "bonusTipReward": "Try summing opposite corners first.",
+    "bonusTipUnavailable": "Rewarded ad was not ready. Try again after the next load.",
+    "restart": "Restart",
+    "gameOver": "Game over",
+    "continueLabel": "Continue"
+  },
+  "features": {
+    "bannerEnabled": false,
+    "interstitialEnabled": true,
+    "rewardedEnabled": true,
+    "mediationDebuggerEnabled": true,
+    "remoteConfigEnabled": true
+  },
+  "utility": {
+    "sessionSeconds": 0,
+    "tickMs": 1000,
+    "gridSize": 4,
+    "dailySeedSalt": "numberlane-v1"
+  },
+  "game": {
+    "startWidth": 2.4,
+    "moveRange": 2.2,
+    "baseSpeed": 2.2,
+    "speedStep": 0.08,
+    "perfectTolerance": 0.08,
+    "blockStepY": 0.55,
+    "cameraOffsetY": 1.5,
+    "cameraLerp": 8
+  },
+  "ads": {
+    "placements": {
+      "interstitialOnSessionComplete": "numberlane_day_complete",
+      "interstitialOnGameOver": "stacker_game_over",
+      "rewardedBonusTip": "numberlane_hint",
+      "rewardedContinue": "stacker_continue"
+    },
+    "retry": {
+      "maxAttempts": 6,
+      "baseDelaySeconds": 2,
+      "maxDelaySeconds": 64
+    },
+    "sdkKey": "",
+    "interstitialAdUnitIdAndroid": "",
+    "interstitialAdUnitIdIos": "",
+    "rewardedAdUnitIdAndroid": "",
+    "rewardedAdUnitIdIos": "",
+    "bannerAdUnitIdAndroid": "",
+    "bannerAdUnitIdIos": ""
+  },
+  "legal": {
+    "privacyPolicyUrl": "https://example.com/privacy",
+    "termsOfServiceUrl": "https://example.com/terms"
+  },
+  "build": {
+    "admobAppIdAndroid": "ca-app-pub-xxxxxxxx~yyyyyyyy",
+    "admobAppIdIos": "ca-app-pub-xxxxxxxx~zzzzzzzz",
+    "mediationNetworks": [
+      "google",
+      "meta",
+      "unity",
+      "mintegral",
+      "liftoff",
+      "pangle"
+    ]
+  },
+  "mechanic": {
+    "type": "daily_number",
+    "copyrightNote": "Original name, art, levels, and audio only. Do not copy third-party assets or trademarks."
+  }
+}

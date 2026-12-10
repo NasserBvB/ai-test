@@ -19,6 +19,8 @@
 
 Expo and Unity starters with AppLovin MAX wired live under [`templates/`](./templates). Copy one when a morning idea becomes a build.
 
+Product apps live under [`apps/`](./apps): Focus Utility plus Spice Pour, Crate Drop, Timber Clear, Shelf Reset, and Numberlane Daily.
+
 ## Features
 
 - [Next.js](https://nextjs.org) App Router
