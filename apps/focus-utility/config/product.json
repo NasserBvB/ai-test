@@ -19,8 +19,8 @@
   },
   "brand": {
     "name": "Focus Utility",
-    "tagline": "A small focus timer built from the Expo MAX template.",
-    "storeShortDescription": "Focus timer with optional AppLovin ads."
+    "tagline": "Short focus sessions with a clean timer.",
+    "storeShortDescription": "A simple focus timer with optional rewarded breaks."
   },
   "theme": {
     "colors": {

@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Store screenshot preview</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Avenir Next", "Segoe UI", sans-serif;
+      background: #111827;
+      color: var(--text);
+    }
+    #stage {
+      width: 1290px;
+      height: 2796px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 120px 72px 96px;
+    }
+    .glow {
+      position: absolute;
+      inset: -20% -10% auto;
+      height: 55%;
+      background: radial-gradient(ellipse at top, color-mix(in srgb, var(--accent) 45%, transparent), transparent 70%);
+      pointer-events: none;
+    }
+    .brand {
+      position: relative;
+      z-index: 1;
+      font-size: 42px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: color-mix(in srgb, var(--accent) 80%, white);
+      font-weight: 700;
+    }
+    h1 {
+      position: relative;
+      z-index: 1;
+      margin: 24px 0 16px;
+      font-size: 96px;
+      line-height: 1.05;
+      font-weight: 800;
+      max-width: 18ch;
+    }
+    .tag {
+      position: relative;
+      z-index: 1;
+      font-size: 40px;
+      color: var(--muted);
+      max-width: 22ch;
+      line-height: 1.35;
+    }
+    .phone {
+      position: relative;
+      z-index: 1;
+      align-self: center;
+      width: 980px;
+      height: 1680px;
+      border-radius: 72px;
+      border: 10px solid #0b1220;
+      background: var(--surface);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.45);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .status {
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 36px;
+      font-size: 24px;
+      color: var(--muted);
+      background: color-mix(in srgb, var(--bg) 70%, black);
+    }
+    .screen {
+      flex: 1;
+      padding: 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+    .score {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-size: 36px;
+    }
+    .score strong { font-size: 64px; color: var(--accent); }
+    .board {
+      flex: 1;
+      border-radius: 36px;
+      background: color-mix(in srgb, var(--bg) 80%, black);
+      border: 2px solid color-mix(in srgb, var(--accent) 25%, transparent);
+      padding: 28px;
+      display: grid;
+      gap: 16px;
+    }
+    .row { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+    .cell {
+      width: 96px;
+      height: 96px;
+      border-radius: 18px;
+      background: color-mix(in srgb, var(--accent) 35%, #0f172a);
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      font-weight: 700;
+    }
+    .tube {
+      width: 88px;
+      height: 360px;
+      border-radius: 28px 28px 18px 18px;
+      border: 4px solid color-mix(in srgb, var(--text) 25%, transparent);
+      display: flex;
+      flex-direction: column-reverse;
+      overflow: hidden;
+      background: rgba(255,255,255,0.04);
+    }
+    .layer { height: 25%; width: 100%; }
+    .cta {
+      height: 96px;
+      border-radius: 28px;
+      background: var(--accent);
+      color: #0b1220;
+      display: grid;
+      place-items: center;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+    .footer {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      color: var(--muted);
+      font-size: 28px;
+    }
+    .focus-ring {
+      width: 420px;
+      height: 420px;
+      border-radius: 50%;
+      margin: 80px auto;
+      border: 18px solid color-mix(in srgb, var(--accent) 55%, transparent);
+      display: grid;
+      place-items: center;
+      font-size: 88px;
+      font-weight: 800;
+      color: var(--accent);
+      box-shadow: inset 0 0 60px color-mix(in srgb, var(--accent) 20%, transparent);
+    }
+    .shelf {
+      display: grid;
+      gap: 24px;
+    }
+    .shelf-row {
+      height: 120px;
+      border-radius: 24px;
+      background: color-mix(in srgb, var(--accent) 12%, #0f172a);
+      border: 2px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 0 24px;
+    }
+    .item {
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background: var(--accent);
+      opacity: 0.85;
+    }
+    .lane {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 18px;
+    }
+    .tile {
+      aspect-ratio: 1;
+      border-radius: 20px;
+      background: color-mix(in srgb, var(--accent) 30%, #0f172a);
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+      font-weight: 800;
+    }
+    .stack {
+      align-self: center;
+      width: 280px;
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 10px;
+      margin-top: 40px;
+    }
+    .crate {
+      height: 70px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, color-mix(in srgb, var(--accent) 70%, #000), var(--accent));
+      border: 3px solid color-mix(in srgb, var(--text) 20%, transparent);
+    }
+    .moving {
+      width: 220px;
+      height: 64px;
+      margin: 0 auto;
+      border-radius: 12px;
+      background: var(--ok);
+      animation: slide 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes slide {
+      from { transform: translateX(-120px); }
+      to { transform: translateX(120px); }
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <div class="glow"></div>
+    <div>
+      <div class="brand" id="brand">PRODUCT</div>
+      <h1 id="headline">Headline</h1>
+      <p class="tag" id="tagline">Tagline</p>
+    </div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span id="statusName">App</span></div>
+      <div class="screen" id="screen"></div>
+    </div>
+    <div class="footer" id="footer">Original app · AppLovin MAX ready</div>
+  </div>
+  <script>
+    const params = new URLSearchParams(location.search);
+    const product = JSON.parse(decodeURIComponent(params.get('p') || '%7B%7D'));
+    const shot = params.get('shot') || 'hero';
+    const theme = product.theme || {};
+    const brand = product.brand || {};
+    const root = document.documentElement;
+    root.style.setProperty('--bg', theme.background || '#0f172a');
+    root.style.setProperty('--surface', theme.surface || '#1e293b');
+    root.style.setProperty('--text', theme.text || '#f8fafc');
+    root.style.setProperty('--muted', theme.mutedText || '#94a3b8');
+    root.style.setProperty('--accent', theme.accent || '#38bdf8');
+    document.getElementById('stage').style.background =
+      `linear-gradient(160deg, ${theme.background || '#0f172a'} 0%, #020617 55%, color-mix(in srgb, ${theme.accent || '#38bdf8'} 18%, #020617) 100%)`;
+    document.getElementById('brand').textContent = brand.name || product.productId || 'App';
+    document.getElementById('statusName').textContent = brand.name || 'App';
+    document.getElementById('footer').textContent = `${brand.name || 'App'} · original product`;
+
+    const copy = {
+      hero: {
+        headline: brand.tagline || 'Play now',
+        tag: brand.storeShortDescription || '',
+      },
+      gameplay: {
+        headline: 'Clean controls. Clear goals.',
+        tag: 'Built for short sessions and natural ad breaks.',
+      },
+      progress: {
+        headline: 'Progress that feels earned',
+        tag: 'Levels, scores, and daily loops with original content.',
+      },
+    }[shot] || { headline: brand.tagline || '', tag: brand.storeShortDescription || '' };
+
+    document.getElementById('headline').textContent = copy.headline;
+    document.getElementById('tagline').textContent = copy.tag;
+
+    const id = product.productId || '';
+    const screen = document.getElementById('screen');
+    function paintFocus() {
+      screen.innerHTML = `
+        <div class="score"><span>Session</span><strong>25:00</strong></div>
+        <div class="focus-ring">FOCUS</div>
+        <div class="cta">Start session</div>`;
+    }
+    function paintSpice() {
+      const colors = [theme.accent, theme.ok || '#34d399', theme.warn || '#fbbf24', theme.danger || '#f87171'];
+      screen.innerHTML = `
+        <div class="score"><span>Level 12</span><strong>Sort</strong></div>
+        <div class="board" style="align-content:end">
+          <div class="row">${[0,1,2,3].map(i => `
+            <div class="tube">${[0,1,2,3].map(j =>
+              `<div class="layer" style="background:${colors[(i+j)%colors.length]}"></div>`
+            ).join('')}</div>`).join('')}
+          </div>
+        </div>
+        <div class="cta">Undo move</div>`;
+    }
+    function paintTimber() {
+      screen.innerHTML = `
+        <div class="score"><span>Score</span><strong>2,480</strong></div>
+        <div class="board lane">${Array.from({length:16}, (_,i)=>`
+          <div class="tile" style="opacity:${0.35 + (i%5)*0.12}">${i%7===0?'':''}</div>`).join('')}
+        </div>
+        <div class="cta">Place piece</div>`;
+    }
+    function paintShelf() {
+      screen.innerHTML = `
+        <div class="score"><span>Reset</span><strong>3 / 5</strong></div>
+        <div class="board shelf">
+          ${[0,1,2,3].map(r => `<div class="shelf-row">${
+            [0,1,2].map(i => `<div class="item" style="opacity:${0.5+(i+r)%3*0.2}; background: color-mix(in srgb, var(--accent) ${40+i*20}%, white)"></div>`).join('')
+          }</div>`).join('')}
+        </div>
+        <div class="cta">Auto-tidy hint</div>`;
+    }
+    function paintNumber() {
+      screen.innerHTML = `
+        <div class="score"><span>Daily</span><strong>#128</strong></div>
+        <div class="board lane">${[2,4,8,16,32,3,6,12,24,48,5,10,20,40,80,7,14,28,56,''].map((n)=>`
+          <div class="tile">${n}</div>`).join('')}
+        </div>
+        <div class="cta">Submit lane</div>`;
+    }
+    function paintCrate() {
+      screen.innerHTML = `
+        <div class="score"><span>Best</span><strong>42</strong></div>
+        <div class="board" style="justify-content:end">
+          <div class="moving"></div>
+          <div class="stack">
+            <div class="crate" style="width:100%"></div>
+            <div class="crate" style="width:92%;align-self:center"></div>
+            <div class="crate" style="width:84%;align-self:center"></div>
+            <div class="crate" style="width:70%;align-self:center"></div>
+          </div>
+        </div>
+        <div class="cta">Tap to drop</div>`;
+    }
+
+    if (id.includes('focus')) paintFocus();
+    else if (id.includes('spice')) paintSpice();
+    else if (id.includes('timber')) paintTimber();
+    else if (id.includes('shelf')) paintShelf();
+    else if (id.includes('numberlane')) paintNumber();
+    else if (id.includes('crate')) paintCrate();
+    else paintFocus();
+  </script>
+</body>
+</html>

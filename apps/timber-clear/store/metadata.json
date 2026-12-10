@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "generatedOn": "2026-12-10",
+  "productId": "timber-clear",
+  "platforms": {
+    "ios": {
+      "name": "Timber Clear",
+      "subtitle": "Place wooden pieces. Clear row",
+      "bundleId": "com.nasserbvb.timberclear",
+      "primaryCategory": "Games",
+      "secondaryCategory": "Puzzle",
+      "ageRating": "Everyone",
+      "promotionalText": "Place wooden pieces. Clear rows and columns.",
+      "description": "Place wooden pieces. Clear rows and columns.\n\nOriginal place-and-clear block puzzle.\n\nBuilt as an original product. Name, art, and levels are ours \u2014 not a clone of any third-party title.\n\nFeatures:\n\u2022 Distant product config for theme and copy\n\u2022 Optional AppLovin MAX interstitial and rewarded ads\n\u2022 Offline-friendly core loop\n",
+      "keywords": "block,puzzle,wood,clear,casual,offline",
+      "whatsNew": "Launch: place wooden pieces and clear rows/columns.",
+      "supportUrl": "https://example.com/privacy",
+      "marketingUrl": "https://example.com/terms",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    },
+    "android": {
+      "title": "Timber Clear",
+      "shortDescription": "Original place-and-clear block puzzle.",
+      "fullDescription": "Place wooden pieces. Clear rows and columns.\n\nOriginal place-and-clear block puzzle.\n\nOriginal gameplay and branding. Do not confuse with similarly themed charting titles \u2014 this app uses original art, levels, and naming.\n\n\u2022 Simple one-handed controls\n\u2022 Optional AppLovin ads at natural breaks\n\u2022 Configurable theme via remote/bundled product JSON\n",
+      "applicationId": "com.nasserbvb.timberclear",
+      "category": "Games",
+      "contentRating": "Everyone",
+      "whatsNew": "Launch: place wooden pieces and clear rows/columns.",
+      "privacyPolicyUrl": "https://example.com/privacy"
+    }
+  },
+  "assets": {
+    "icon": "assets/icon.png",
+    "screenshotsDir": "store/screenshots",
+    "featureGraphic": "store/feature-graphic.png"
+  },
+  "copyright": "Original name, art, levels, and audio only. Do not copy third-party assets or trademarks.",
+  "ads": {
+    "sdk": "AppLovin MAX",
+    "placements": {
+      "interstitialOnSessionComplete": "timber_game_over",
+      "interstitialOnGameOver": "stacker_game_over",
+      "rewardedBonusTip": "timber_continue",
+      "rewardedContinue": "stacker_continue"
+    }
+  }
+}
