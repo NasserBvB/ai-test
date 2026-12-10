@@ -19,6 +19,8 @@
 
 Expo and Unity starters with AppLovin MAX wired live under [`templates/`](./templates). Copy one when a morning idea becomes a build.
 
+First product app: [`apps/focus-utility`](./apps/focus-utility).
+
 ## Features
 
 - [Next.js](https://nextjs.org) App Router

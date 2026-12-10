@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "productId": "focus-utility",
+  "platform": "expo",
+  "remote": {
+    "configUrl": "",
+    "cacheTtlSeconds": 3600,
+    "timeoutMs": 4000,
+    "fallbackToBundled": true
+  },
+  "app": {
+    "displayName": "Focus Utility",
+    "slug": "focus-utility",
+    "version": "1.0.0",
+    "bundleIdIos": "com.nasserbvb.focusutility",
+    "bundleIdAndroid": "com.nasserbvb.focusutility",
+    "scheme": "focusutility",
+    "orientation": "portrait"
+  },
+  "brand": {
+    "name": "Focus Utility",
+    "tagline": "A small focus timer built from the Expo MAX template.",
+    "storeShortDescription": "Focus timer with optional AppLovin ads."
+  },
+  "theme": {
+    "colors": {
+      "background": "#0B1F1A",
+      "surface": "#143029",
+      "text": "#F4F7F5",
+      "muted": "#A7C0B6",
+      "accent": "#3DDC97",
+      "warning": "#F0C14A",
+      "danger": "#E85D5D",
+      "bannerBackground": "#000000"
+    },
+    "radii": {
+      "sm": 10,
+      "md": 14,
+      "lg": 20
+    },
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 36
+    },
+    "typography": {
+      "brandSize": 34,
+      "titleSize": 22,
+      "bodySize": 16,
+      "metaSize": 13,
+      "timerSize": 56
+    }
+  },
+  "copy": {
+    "start": "Start",
+    "pause": "Pause",
+    "reset": "Reset",
+    "watchAdForBonus": "Watch ad for a bonus tip",
+    "sessionsFinished": "{count} sessions finished",
+    "adsReady": "AppLovin MAX ready",
+    "adsInitializing": "Initializing ads\u2026",
+    "openDebugger": "Open mediation debugger",
+    "bonusTipReward": "Ship one narrow job for one buyer. Ads pay after retention.",
+    "bonusTipUnavailable": "Rewarded ad was not ready. Try again after the next load.",
+    "restart": "Restart",
+    "gameOver": "Game over",
+    "continueLabel": "Continue"
+  },
+  "features": {
+    "bannerEnabled": true,
+    "interstitialEnabled": true,
+    "rewardedEnabled": true,
+    "mediationDebuggerEnabled": true,
+    "remoteConfigEnabled": true
+  },
+  "utility": {
+    "sessionSeconds": 1500,
+    "tickMs": 1000
+  },
+  "game": {
+    "startWidth": 2.4,
+    "moveRange": 2.2,
+    "baseSpeed": 2.2,
+    "speedStep": 0.08,
+    "perfectTolerance": 0.08,
+    "blockStepY": 0.55,
+    "cameraOffsetY": 1.5,
+    "cameraLerp": 8
+  },
+  "ads": {
+    "placements": {
+      "interstitialOnSessionComplete": "focus_session_complete",
+      "interstitialOnGameOver": "stacker_game_over",
+      "rewardedBonusTip": "focus_bonus_tip",
+      "rewardedContinue": "stacker_continue"
+    },
+    "retry": {
+      "maxAttempts": 6,
+      "baseDelaySeconds": 2,
+      "maxDelaySeconds": 64
+    },
+    "sdkKey": "",
+    "interstitialAdUnitIdAndroid": "",
+    "interstitialAdUnitIdIos": "",
+    "rewardedAdUnitIdAndroid": "",
+    "rewardedAdUnitIdIos": "",
+    "bannerAdUnitIdAndroid": "",
+    "bannerAdUnitIdIos": ""
+  },
+  "legal": {
+    "privacyPolicyUrl": "https://example.com/privacy",
+    "termsOfServiceUrl": "https://example.com/terms"
+  },
+  "build": {
+    "admobAppIdAndroid": "ca-app-pub-xxxxxxxx~yyyyyyyy",
+    "admobAppIdIos": "ca-app-pub-xxxxxxxx~zzzzzzzz",
+    "mediationNetworks": [
+      "google",
+      "meta",
+      "unity",
+      "mintegral",
+      "liftoff",
+      "pangle"
+    ]
+  }
+}
