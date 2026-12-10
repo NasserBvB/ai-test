@@ -1,0 +1,4 @@
+# After importing AppLovin MAX, add a Scripting Define Symbol:
+# Edit → Project Settings → Player → Scripting Define Symbols → APPLOVIN_MAX
+#
+# This file is documentation only. Unity does not read csc.rsp.txt.

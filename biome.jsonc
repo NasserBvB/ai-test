@@ -10,7 +10,8 @@
       ".next",
       "public",
       ".vercel",
-      "templates"
+      "templates",
+      "apps"
     ]
   },
   "vcs": {

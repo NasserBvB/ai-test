@@ -19,7 +19,7 @@
 
 Expo and Unity starters with AppLovin MAX wired live under [`templates/`](./templates). Copy one when a morning idea becomes a build.
 
-First product app: [`apps/focus-utility`](./apps/focus-utility).
+Product apps live under [`apps/`](./apps): Focus Utility plus Spice Pour, Crate Drop, Timber Clear, Shelf Reset, and Numberlane Daily.
 
 ## Features
 
