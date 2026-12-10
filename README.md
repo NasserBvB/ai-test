@@ -15,6 +15,10 @@
 </p>
 <br/>
 
+## Side-project templates
+
+Expo and Unity starters with AppLovin MAX wired live under [`templates/`](./templates). Copy one when a morning idea becomes a build.
+
 ## Features
 
 - [Next.js](https://nextjs.org) App Router
