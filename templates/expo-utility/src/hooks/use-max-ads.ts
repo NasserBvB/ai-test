@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { initializeMaxAds, isMaxInitialized } from "@/ads/max";
+import { useProductConfig } from "@/config/product-config-context";
 
 type AdsStatus =
   | { state: "idle" }
@@ -7,14 +8,16 @@ type AdsStatus =
   | { state: "disabled"; reason: string };
 
 export function useMaxAds() {
+  const { config, loading: configLoading } = useProductConfig();
   const [status, setStatus] = useState<AdsStatus>(
     isMaxInitialized() ? { state: "ready" } : { state: "idle" },
   );
 
   useEffect(() => {
+    if (configLoading) return;
     let cancelled = false;
 
-    initializeMaxAds().then((result) => {
+    initializeMaxAds(config).then((result) => {
       if (cancelled) return;
       if (result.ok) {
         setStatus({ state: "ready" });
@@ -26,7 +29,7 @@ export function useMaxAds() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [config, configLoading]);
 
   return status;
 }

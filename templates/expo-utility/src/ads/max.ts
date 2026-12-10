@@ -6,9 +6,8 @@ import {
   type AdLoadFailedInfo,
   type Configuration,
 } from "react-native-applovin-max";
-import { adsConfig, hasSdkKey } from "@/constants/ads";
-
-const MAX_EXPONENTIAL_RETRY_COUNT = 6;
+import type { ProductConfig } from "@/config/types";
+import { resolveAdsRuntime, type AdsRuntime } from "@/constants/ads";
 
 type InitResult =
   | { ok: true; configuration: Configuration }
@@ -16,9 +15,12 @@ type InitResult =
 
 let initialized = false;
 let initializing: Promise<InitResult> | null = null;
+let runtime: AdsRuntime | null = null;
 
-function attachInterstitialListeners(adUnitId: string) {
+function attachInterstitialListeners(ads: AdsRuntime) {
   let retryAttempt = 0;
+  const adUnitId = ads.interstitialAdUnitId;
+  if (!adUnitId) return;
 
   InterstitialAd.addAdLoadedEventListener((_adInfo: AdInfo) => {
     retryAttempt = 0;
@@ -26,8 +28,11 @@ function attachInterstitialListeners(adUnitId: string) {
 
   InterstitialAd.addAdLoadFailedEventListener((_error: AdLoadFailedInfo) => {
     retryAttempt += 1;
-    if (retryAttempt > MAX_EXPONENTIAL_RETRY_COUNT) return;
-    const retryDelay = Math.pow(2, Math.min(MAX_EXPONENTIAL_RETRY_COUNT, retryAttempt));
+    if (retryAttempt > ads.retry.maxAttempts) return;
+    const retryDelay = Math.min(
+      ads.retry.maxDelaySeconds,
+      Math.pow(ads.retry.baseDelaySeconds, Math.min(ads.retry.maxAttempts, retryAttempt)),
+    );
     setTimeout(() => InterstitialAd.loadAd(adUnitId), retryDelay * 1000);
   });
 
@@ -40,8 +45,10 @@ function attachInterstitialListeners(adUnitId: string) {
   });
 }
 
-function attachRewardedListeners(adUnitId: string) {
+function attachRewardedListeners(ads: AdsRuntime) {
   let retryAttempt = 0;
+  const adUnitId = ads.rewardedAdUnitId;
+  if (!adUnitId) return;
 
   RewardedAd.addAdLoadedEventListener((_adInfo: AdInfo) => {
     retryAttempt = 0;
@@ -49,8 +56,11 @@ function attachRewardedListeners(adUnitId: string) {
 
   RewardedAd.addAdLoadFailedEventListener((_error: AdLoadFailedInfo) => {
     retryAttempt += 1;
-    if (retryAttempt > MAX_EXPONENTIAL_RETRY_COUNT) return;
-    const retryDelay = Math.pow(2, Math.min(MAX_EXPONENTIAL_RETRY_COUNT, retryAttempt));
+    if (retryAttempt > ads.retry.maxAttempts) return;
+    const retryDelay = Math.min(
+      ads.retry.maxDelaySeconds,
+      Math.pow(ads.retry.baseDelaySeconds, Math.min(ads.retry.maxAttempts, retryAttempt)),
+    );
     setTimeout(() => RewardedAd.loadAd(adUnitId), retryDelay * 1000);
   });
 
@@ -64,10 +74,12 @@ function attachRewardedListeners(adUnitId: string) {
 }
 
 /**
- * Initialize AppLovin MAX once at app start, then preload interstitial + rewarded.
+ * Initialize AppLovin MAX once using the active product config.
  * Requires a development build — Expo Go cannot load this native module.
  */
-export async function initializeMaxAds(): Promise<InitResult> {
+export async function initializeMaxAds(
+  config: ProductConfig,
+): Promise<InitResult> {
   if (initialized) {
     return {
       ok: true,
@@ -77,28 +89,31 @@ export async function initializeMaxAds(): Promise<InitResult> {
   if (initializing) return initializing;
 
   initializing = (async () => {
-    if (!hasSdkKey) {
+    const ads = resolveAdsRuntime(config);
+    runtime = ads;
+
+    if (!ads.sdkKey.trim()) {
       return {
         ok: false,
         reason:
-          "Missing EXPO_PUBLIC_APPLOVIN_SDK_KEY. Ads stay disabled until you set it.",
+          "Missing ads.sdkKey / EXPO_PUBLIC_APPLOVIN_SDK_KEY. Ads stay disabled until set.",
       };
     }
 
     try {
       AppLovinMAX.setTermsAndPrivacyPolicyFlowEnabled(true);
-      AppLovinMAX.setPrivacyPolicyUrl(adsConfig.privacyPolicyUrl);
-      AppLovinMAX.setTermsOfServiceUrl(adsConfig.termsOfServiceUrl);
+      AppLovinMAX.setPrivacyPolicyUrl(ads.privacyPolicyUrl);
+      AppLovinMAX.setTermsOfServiceUrl(ads.termsOfServiceUrl);
 
-      const configuration = await AppLovinMAX.initialize(adsConfig.sdkKey);
+      const configuration = await AppLovinMAX.initialize(ads.sdkKey);
 
-      if (adsConfig.interstitialAdUnitId) {
-        attachInterstitialListeners(adsConfig.interstitialAdUnitId);
-        InterstitialAd.loadAd(adsConfig.interstitialAdUnitId);
+      if (ads.features.interstitialEnabled && ads.interstitialAdUnitId) {
+        attachInterstitialListeners(ads);
+        InterstitialAd.loadAd(ads.interstitialAdUnitId);
       }
-      if (adsConfig.rewardedAdUnitId) {
-        attachRewardedListeners(adsConfig.rewardedAdUnitId);
-        RewardedAd.loadAd(adsConfig.rewardedAdUnitId);
+      if (ads.features.rewardedEnabled && ads.rewardedAdUnitId) {
+        attachRewardedListeners(ads);
+        RewardedAd.loadAd(ads.rewardedAdUnitId);
       }
 
       initialized = true;
@@ -116,28 +131,28 @@ export async function initializeMaxAds(): Promise<InitResult> {
   return initializing;
 }
 
-/** Show an interstitial only at a natural break (session end, level complete). */
-export async function showInterstitial(placement = "session_complete") {
-  const adUnitId = adsConfig.interstitialAdUnitId;
-  if (!initialized || !adUnitId) return false;
+export async function showInterstitial(placement?: string) {
+  const ads = runtime;
+  if (!initialized || !ads?.features.interstitialEnabled) return false;
+  const adUnitId = ads.interstitialAdUnitId;
+  if (!adUnitId) return false;
   const ready = await InterstitialAd.isAdReady(adUnitId);
   if (!ready) {
     InterstitialAd.loadAd(adUnitId);
     return false;
   }
-  InterstitialAd.showAd(adUnitId, placement);
+  InterstitialAd.showAd(
+    adUnitId,
+    placement ?? ads.placements.interstitialOnSessionComplete,
+  );
   return true;
 }
 
-/**
- * Show a rewarded ad only when the user opts in.
- * Resolves true if the reward callback fires.
- */
-export async function showRewarded(
-  placement = "bonus_tip",
-): Promise<boolean> {
-  const adUnitId = adsConfig.rewardedAdUnitId;
-  if (!initialized || !adUnitId) return false;
+export async function showRewarded(placement?: string): Promise<boolean> {
+  const ads = runtime;
+  if (!initialized || !ads?.features.rewardedEnabled) return false;
+  const adUnitId = ads.rewardedAdUnitId;
+  if (!adUnitId) return false;
 
   const ready = await RewardedAd.isAdReady(adUnitId);
   if (!ready) {
@@ -159,12 +174,15 @@ export async function showRewarded(
     RewardedAd.addAdReceivedRewardEventListener(() => finish(true));
     RewardedAd.addAdHiddenEventListener(() => finish(false));
     RewardedAd.addAdFailedToDisplayEventListener(() => finish(false));
-    RewardedAd.showAd(adUnitId, placement);
+    RewardedAd.showAd(
+      adUnitId,
+      placement ?? ads.placements.rewardedBonusTip,
+    );
   });
 }
 
 export function openMediationDebugger() {
-  if (!initialized) return;
+  if (!initialized || !runtime?.features.mediationDebuggerEnabled) return;
   AppLovinMAX.showMediationDebugger();
 }
 

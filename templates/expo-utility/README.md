@@ -1,43 +1,37 @@
 # Expo utility template (AppLovin MAX)
 
-Starter for a small Expo utility app with AppLovin MAX already wired:
+Starter for a small Expo utility with distant product config + AppLovin MAX.
 
-- Interstitial at a natural break (focus session complete)
-- Rewarded ad only when the user opts in
-- Optional banner on the home screen
-- Expo development client + EAS profiles (Expo Go cannot load MAX)
+## Config distance
+
+1. **Env secrets** — `.env` / EAS secrets (`EXPO_PUBLIC_APPLOVIN_*`, ad unit IDs)
+2. **Remote JSON** — `EXPO_PUBLIC_PRODUCT_CONFIG_URL` or `config/product.json` → `remote.configUrl`
+3. **Bundled JSON** — `config/product.json` (copied from `templates/shared/defaults`)
+4. **Code** — screens only consume config via hooks/components
+
+Theme, copy, session length, feature flags, and ad placements live in JSON, not in React files.
 
 ## First run
 
 ```bash
 cp .env.example .env
-# fill EXPO_PUBLIC_APPLOVIN_SDK_KEY and ad unit IDs
+# fill secrets; optionally set EXPO_PUBLIC_PRODUCT_CONFIG_URL
 
 npm install
 npx expo prebuild
 npx eas build --profile development --platform android
-```
-
-Then start Metro against the development build:
-
-```bash
 npm start
 ```
 
-## Replace the sample product
+## Layout
 
-The focus timer in `src/screens/home` is only a placeholder. Keep:
-
-- `src/ads/max.ts` for initialization and show helpers
-- `src/constants/ads.ts` for unit IDs from env / `app.config.ts`
-- the placement rule: interstitial on a break, rewarded on an explicit tap
-
-## Keys
-
-| Value | Where |
+| Path | Role |
 | --- | --- |
-| SDK key | AppLovin → Account → General → Keys |
-| Ad unit IDs | AppLovin → MAX → Ad Units |
-| AdMob app IDs | Required in `app.config.ts` when `google` is in `networks` |
+| `config/product.json` | Bundled distant product config |
+| `src/config/` | Loader + React context |
+| `src/theme/` | Theme from config |
+| `src/components/` | Shared UI (`Screen`, `PrimaryButton`, `BannerSlot`) |
+| `src/utils/` | `mergeDeep`, `formatTime`, cache |
+| `src/ads/max.ts` | AppLovin MAX integration |
 
-Docs: [React Native MAX](https://support-preview.axon.ai/en/max/react-native/overview/integration)
+Expo Go cannot load AppLovin MAX — use a development build.

@@ -1,26 +1,28 @@
 using UnityEngine;
 
 /// <summary>
-/// Initializes AppLovin MAX at launch and preloads interstitial + rewarded ads.
-/// Requires the official AppLovin MAX Unity plugin:
-/// https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin
-/// Set your SDK key in AppLovin → Integration Manager, and paste ad unit IDs below.
+/// Initializes AppLovin MAX using distant product config when available.
+/// Inspector fields remain as secret overrides (farthest from code).
+/// Requires: https://github.com/AppLovin/AppLovin-MAX-Unity-Plugin
 /// </summary>
 public class MaxAdsBootstrap : MonoBehaviour
 {
     public static MaxAdsBootstrap Instance { get; private set; }
 
-    [Header("Ad Unit IDs")]
-    [SerializeField] private string androidInterstitialAdUnitId = "ANDROID_INTERSTITIAL_ID";
-    [SerializeField] private string iosInterstitialAdUnitId = "IOS_INTERSTITIAL_ID";
-    [SerializeField] private string androidRewardedAdUnitId = "ANDROID_REWARDED_ID";
-    [SerializeField] private string iosRewardedAdUnitId = "IOS_REWARDED_ID";
+    [Header("Secret overrides (preferred over JSON for keys)")]
+    [SerializeField] private string androidInterstitialAdUnitId = "";
+    [SerializeField] private string iosInterstitialAdUnitId = "";
+    [SerializeField] private string androidRewardedAdUnitId = "";
+    [SerializeField] private string iosRewardedAdUnitId = "";
 
     private string interstitialAdUnitId;
     private string rewardedAdUnitId;
     private int interstitialRetry;
     private int rewardedRetry;
     private bool rewardGranted;
+    private bool featuresReady;
+    private bool interstitialEnabled = true;
+    private bool rewardedEnabled = true;
 
     public bool IsSdkReady { get; private set; }
 
@@ -34,26 +36,81 @@ public class MaxAdsBootstrap : MonoBehaviour
 
         Instance = this;
         DontDestroyOnLoad(gameObject);
+    }
 
+    private void OnEnable()
+    {
+        if (ProductConfigService.Instance != null)
+        {
+            ProductConfigService.Instance.OnConfigReady += OnConfig;
+        }
+        if (ProductConfigService.Config != null)
+        {
+            OnConfig(ProductConfigService.Config);
+        }
+        else
+        {
+            ResolveUnitIds(null);
+            BeginSdk();
+        }
+    }
+
+    private void OnDisable()
+    {
+        if (ProductConfigService.Instance != null)
+        {
+            ProductConfigService.Instance.OnConfigReady -= OnConfig;
+        }
+    }
+
+    private void OnConfig(ProductConfig config)
+    {
+        interstitialEnabled = config?.features == null || config.features.interstitialEnabled;
+        rewardedEnabled = config?.features == null || config.features.rewardedEnabled;
+        ResolveUnitIds(config);
+        if (!featuresReady)
+        {
+            featuresReady = true;
+            BeginSdk();
+        }
+    }
+
+    private void ResolveUnitIds(ProductConfig config)
+    {
 #if UNITY_IOS
-        interstitialAdUnitId = iosInterstitialAdUnitId;
-        rewardedAdUnitId = iosRewardedAdUnitId;
+        interstitialAdUnitId = FirstNonEmpty(
+            iosInterstitialAdUnitId,
+            config?.ads?.interstitialAdUnitIdIos);
+        rewardedAdUnitId = FirstNonEmpty(
+            iosRewardedAdUnitId,
+            config?.ads?.rewardedAdUnitIdIos);
 #else
-        interstitialAdUnitId = androidInterstitialAdUnitId;
-        rewardedAdUnitId = androidRewardedAdUnitId;
+        interstitialAdUnitId = FirstNonEmpty(
+            androidInterstitialAdUnitId,
+            config?.ads?.interstitialAdUnitIdAndroid);
+        rewardedAdUnitId = FirstNonEmpty(
+            androidRewardedAdUnitId,
+            config?.ads?.rewardedAdUnitIdAndroid);
 #endif
     }
 
-    private void Start()
+    private static string FirstNonEmpty(params string[] values)
+    {
+        foreach (var value in values)
+        {
+            if (!string.IsNullOrWhiteSpace(value)) return value;
+        }
+        return string.Empty;
+    }
+
+    private void BeginSdk()
     {
 #if APPLOVIN_MAX
         MaxSdkCallbacks.OnSdkInitializedEvent += OnSdkInitialized;
         MaxSdk.InitializeSdk();
 #else
         Debug.LogWarning(
-            "AppLovin MAX plugin not detected. Define APPLOVIN_MAX after importing the official Unity plugin, " +
-            "or rely on the Integration Manager which ships MaxSdk.");
-        // Soft-ready so the game loop still runs in the Editor without ads.
+            "AppLovin MAX plugin not detected. Define APPLOVIN_MAX after importing the official Unity plugin.");
         IsSdkReady = false;
 #endif
     }
@@ -62,8 +119,8 @@ public class MaxAdsBootstrap : MonoBehaviour
     private void OnSdkInitialized(MaxSdkBase.SdkConfiguration configuration)
     {
         IsSdkReady = true;
-        InitializeInterstitial();
-        InitializeRewarded();
+        if (interstitialEnabled) InitializeInterstitial();
+        if (rewardedEnabled) InitializeRewarded();
     }
 
     private void InitializeInterstitial()
@@ -72,7 +129,8 @@ public class MaxAdsBootstrap : MonoBehaviour
         MaxSdkCallbacks.Interstitial.OnAdLoadFailedEvent += (_, __) =>
         {
             interstitialRetry++;
-            var delay = Mathf.Pow(2, Mathf.Min(6, interstitialRetry));
+            var maxAttempts = ProductConfigService.Config?.ads?.retry?.maxAttempts ?? 6;
+            var delay = Mathf.Pow(2, Mathf.Min(maxAttempts, interstitialRetry));
             Invoke(nameof(LoadInterstitial), delay);
         };
         MaxSdkCallbacks.Interstitial.OnAdDisplayFailedEvent += (_, __, ___) => LoadInterstitial();
@@ -86,7 +144,8 @@ public class MaxAdsBootstrap : MonoBehaviour
         MaxSdkCallbacks.Rewarded.OnAdLoadFailedEvent += (_, __) =>
         {
             rewardedRetry++;
-            var delay = Mathf.Pow(2, Mathf.Min(6, rewardedRetry));
+            var maxAttempts = ProductConfigService.Config?.ads?.retry?.maxAttempts ?? 6;
+            var delay = Mathf.Pow(2, Mathf.Min(maxAttempts, rewardedRetry));
             Invoke(nameof(LoadRewarded), delay);
         };
         MaxSdkCallbacks.Rewarded.OnAdDisplayFailedEvent += (_, __, ___) => LoadRewarded();
@@ -97,20 +156,27 @@ public class MaxAdsBootstrap : MonoBehaviour
 
     private void LoadInterstitial()
     {
-        MaxSdk.LoadInterstitial(interstitialAdUnitId);
+        if (!string.IsNullOrEmpty(interstitialAdUnitId))
+        {
+            MaxSdk.LoadInterstitial(interstitialAdUnitId);
+        }
     }
 
     private void LoadRewarded()
     {
-        MaxSdk.LoadRewardedAd(rewardedAdUnitId);
+        if (!string.IsNullOrEmpty(rewardedAdUnitId))
+        {
+            MaxSdk.LoadRewardedAd(rewardedAdUnitId);
+        }
     }
 #endif
 
-    /// <summary>Show only at a natural break such as game over.</summary>
     public bool TryShowInterstitial(string placement = "game_over")
     {
+        if (!interstitialEnabled) return false;
 #if APPLOVIN_MAX
-        if (!IsSdkReady || !MaxSdk.IsInterstitialReady(interstitialAdUnitId))
+        if (!IsSdkReady || string.IsNullOrEmpty(interstitialAdUnitId) ||
+            !MaxSdk.IsInterstitialReady(interstitialAdUnitId))
         {
             return false;
         }
@@ -123,11 +189,16 @@ public class MaxAdsBootstrap : MonoBehaviour
 #endif
     }
 
-    /// <summary>Show only when the player opts in (continue / extra life).</summary>
     public void TryShowRewarded(System.Action<bool> onFinished, string placement = "continue")
     {
+        if (!rewardedEnabled)
+        {
+            onFinished?.Invoke(false);
+            return;
+        }
 #if APPLOVIN_MAX
-        if (!IsSdkReady || !MaxSdk.IsRewardedAdReady(rewardedAdUnitId))
+        if (!IsSdkReady || string.IsNullOrEmpty(rewardedAdUnitId) ||
+            !MaxSdk.IsRewardedAdReady(rewardedAdUnitId))
         {
             onFinished?.Invoke(false);
             return;

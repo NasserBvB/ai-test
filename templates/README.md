@@ -1,17 +1,18 @@
 # Product templates
 
-Reusable bases for the morning idea loop. Copy one folder into a new repo (or sibling directory), rename the package / bundle id, then replace the sample product UI.
+Reusable Expo / Unity bases with a shared distant config kit.
 
-| Template | Stack | Monetization |
-| --- | --- | --- |
-| `expo-utility/` | Expo SDK 54 + Router + Dev Client | AppLovin MAX interstitial, rewarded, banner |
-| `unity-stacker/` | Unity 2D stacker scripts | AppLovin MAX interstitial + rewarded continue |
+| Path | Stack |
+| --- | --- |
+| `shared/` | JSON defaults + schema (source of truth for theme/copy/tunables) |
+| `expo-utility/` | Expo SDK 54 + Router + Dev Client + AppLovin MAX |
+| `unity-stacker/` | Unity stacker scripts + AppLovin MAX |
 
 ## Workflow
 
-1. Morning DM suggests an Expo utility or Unity game.
-2. Copy the matching template.
-3. Swap the sample screen/theme for that idea.
-4. Fill AppLovin keys and ship a development build.
+1. Copy `shared/defaults/product*.json` into the app’s bundled config path.
+2. Point `remote.configUrl` at a hosted JSON to change theme/copy/gameplay without a resubmit.
+3. Keep SDK keys and ad unit IDs in env / Inspector — never in git.
+4. Replace only the sample screen / art for a new product.
 
-Ads stay off until SDK keys are set. Expo Go cannot load AppLovin MAX — use a development build.
+Ads stay off until keys are set. Expo Go cannot load AppLovin MAX.

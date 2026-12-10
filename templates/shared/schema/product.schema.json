@@ -1,0 +1,44 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.com/schemas/product.schema.json",
+  "title": "ProductConfig",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "productId",
+    "remote",
+    "app",
+    "brand",
+    "theme",
+    "copy",
+    "features",
+    "ads",
+    "legal"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "integer", "minimum": 1 },
+    "productId": { "type": "string", "minLength": 1 },
+    "platform": { "type": "string", "enum": ["expo", "unity"] },
+    "remote": {
+      "type": "object",
+      "required": ["configUrl", "cacheTtlSeconds", "timeoutMs", "fallbackToBundled"],
+      "properties": {
+        "configUrl": { "type": "string" },
+        "cacheTtlSeconds": { "type": "integer", "minimum": 0 },
+        "timeoutMs": { "type": "integer", "minimum": 500 },
+        "fallbackToBundled": { "type": "boolean" }
+      }
+    },
+    "app": { "type": "object" },
+    "brand": { "type": "object" },
+    "theme": { "type": "object" },
+    "copy": { "type": "object" },
+    "features": { "type": "object" },
+    "utility": { "type": "object" },
+    "game": { "type": "object" },
+    "ads": { "type": "object" },
+    "legal": { "type": "object" },
+    "build": { "type": "object" }
+  },
+  "additionalProperties": true
+}
