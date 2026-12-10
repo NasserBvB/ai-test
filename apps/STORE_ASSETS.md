@@ -2,6 +2,8 @@
 
 Generated phone screenshots (1290×2796) and Play feature graphics live under each app's `store/` folder.
 
+Brand icons (1024×1024), adaptive icons, splash marks, and favicons live in each Expo app's `assets/` (plus `store/icon-1024.png`). Regenerate with `python3 scripts/generate-expo-brand-assets.py`.
+
 | App | Screenshots | Metadata |
 | --- | --- | --- |
 | focus-utility | `apps/focus-utility/store/screenshots/` | `apps/focus-utility/store/LISTING.md` |

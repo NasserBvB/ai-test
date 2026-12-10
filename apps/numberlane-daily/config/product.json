@@ -20,17 +20,20 @@
   "brand": {
     "name": "Numberlane Daily",
     "tagline": "One original number grid every day.",
-    "storeShortDescription": "Daily number habit puzzle. Not affiliated with Wordle or NYT."
+    "storeShortDescription": "Daily number habit puzzle. Not affiliated with Wordle or NYT.",
+    "monogram": "ND",
+    "iconGlyph": "grid",
+    "storeFullDescription": "One original number grid every day.\n\nDaily number habit puzzle. Not affiliated with Wordle or NYT.\n\nOriginal name, art, and gameplay. Optional AppLovin MAX ads at natural breaks."
   },
   "theme": {
     "colors": {
-      "background": "#0B1F1A",
-      "surface": "#143029",
-      "text": "#F4F7F5",
-      "muted": "#A7C0B6",
-      "accent": "#3DDC97",
-      "warning": "#F0C14A",
-      "danger": "#E85D5D",
+      "background": "#10101A",
+      "surface": "#1C1C2C",
+      "text": "#F5F3FF",
+      "muted": "#A5A0C8",
+      "accent": "#818CF8",
+      "warning": "#FBBF24",
+      "danger": "#FB7185",
       "bannerBackground": "#000000"
     },
     "radii": {

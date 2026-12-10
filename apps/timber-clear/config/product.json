@@ -20,17 +20,20 @@
   "brand": {
     "name": "Timber Clear",
     "tagline": "Place wooden pieces. Clear rows and columns.",
-    "storeShortDescription": "Original place-and-clear block puzzle."
+    "storeShortDescription": "Original place-and-clear block puzzle.",
+    "monogram": "TC",
+    "iconGlyph": "blocks",
+    "storeFullDescription": "Place wooden pieces. Clear rows and columns.\n\nOriginal place-and-clear block puzzle.\n\nOriginal name, art, and gameplay. Optional AppLovin MAX ads at natural breaks."
   },
   "theme": {
     "colors": {
-      "background": "#0B1F1A",
-      "surface": "#143029",
-      "text": "#F4F7F5",
-      "muted": "#A7C0B6",
-      "accent": "#3DDC97",
-      "warning": "#F0C14A",
-      "danger": "#E85D5D",
+      "background": "#1A140C",
+      "surface": "#2A2116",
+      "text": "#FFF8EB",
+      "muted": "#C4B08A",
+      "accent": "#D97706",
+      "warning": "#F59E0B",
+      "danger": "#DC2626",
       "bannerBackground": "#000000"
     },
     "radii": {

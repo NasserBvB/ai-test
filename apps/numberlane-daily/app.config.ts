@@ -13,6 +13,8 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   slug: product.app.slug,
   version: product.app.version,
   orientation: product.app.orientation as ExpoConfig["orientation"],
+  description: product.brand.storeShortDescription,
+  primaryColor: product.theme.colors.accent,
   icon: "./assets/icon.png",
   userInterfaceStyle: "light",
   newArchEnabled: true,
