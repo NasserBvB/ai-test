@@ -20,17 +20,20 @@
   "brand": {
     "name": "Focus Utility",
     "tagline": "Short focus sessions with a clean timer.",
-    "storeShortDescription": "A simple focus timer with optional rewarded breaks."
+    "storeShortDescription": "A simple focus timer with optional rewarded breaks.",
+    "monogram": "FU",
+    "iconGlyph": "timer",
+    "storeFullDescription": "Short focus sessions with a clean timer.\n\nA simple focus timer with optional rewarded breaks.\n\nOriginal name, art, and gameplay. Optional AppLovin MAX ads at natural breaks."
   },
   "theme": {
     "colors": {
-      "background": "#0B1F1A",
-      "surface": "#143029",
-      "text": "#F4F7F5",
-      "muted": "#A7C0B6",
-      "accent": "#3DDC97",
-      "warning": "#F0C14A",
-      "danger": "#E85D5D",
+      "background": "#0B1220",
+      "surface": "#152033",
+      "text": "#E8F1FF",
+      "muted": "#8FA3C1",
+      "accent": "#38BDF8",
+      "warning": "#FBBF24",
+      "danger": "#F87171",
       "bannerBackground": "#000000"
     },
     "radii": {

@@ -20,17 +20,20 @@
   "brand": {
     "name": "Spice Pour",
     "tagline": "Pour spices into matching jars. Original casual tube-sort.",
-    "storeShortDescription": "Offline spice-sorting puzzle with optional ads."
+    "storeShortDescription": "Offline spice-sorting puzzle with optional ads.",
+    "monogram": "SP",
+    "iconGlyph": "tubes",
+    "storeFullDescription": "Pour spices into matching jars. Original casual tube-sort.\n\nOffline spice-sorting puzzle with optional ads.\n\nOriginal name, art, and gameplay. Optional AppLovin MAX ads at natural breaks."
   },
   "theme": {
     "colors": {
-      "background": "#0B1F1A",
-      "surface": "#143029",
-      "text": "#F4F7F5",
-      "muted": "#A7C0B6",
-      "accent": "#3DDC97",
-      "warning": "#F0C14A",
-      "danger": "#E85D5D",
+      "background": "#1A0F14",
+      "surface": "#2A1820",
+      "text": "#FFF4F0",
+      "muted": "#C9A39A",
+      "accent": "#F97316",
+      "warning": "#FACC15",
+      "danger": "#EF4444",
       "bannerBackground": "#000000"
     },
     "radii": {

@@ -30,9 +30,11 @@
     }
   },
   "assets": {
-    "icon": "assets/icon.png",
+    "icon": "store/icon-1024.png",
     "screenshotsDir": "store/screenshots",
-    "featureGraphic": "store/feature-graphic.png"
+    "featureGraphic": "store/feature-graphic.png",
+    "adaptiveIcon": "assets/adaptive-icon.png",
+    "splash": "assets/splash-icon.png"
   },
   "copyright": "Original name, art, levels, and audio only. Do not copy third-party assets or trademarks.",
   "ads": {
