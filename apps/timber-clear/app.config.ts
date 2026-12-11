@@ -27,6 +27,9 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   ios: {
     supportsTablet: true,
     bundleIdentifier: product.app.bundleIdIos,
+    infoPlist: {
+      ITSAppUsesNonExemptEncryption: false,
+    },
   },
   android: {
     adaptiveIcon: {
@@ -42,6 +45,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
   plugins: [
     "expo-router",
     "expo-dev-client",
+    [
+      "expo-build-properties",
+      {
+        android: {
+          kotlinVersion: "2.3.0",
+        },
+      },
+    ],
     [
       "@fumitakayamada/expo-applovin-max",
       {
