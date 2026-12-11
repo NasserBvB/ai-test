@@ -10,7 +10,12 @@
     "typecheck": "tsc --noEmit",
     "prebuild": "expo prebuild",
     "build:dev:android": "eas build --profile development --platform android",
-    "build:dev:ios": "eas build --profile development --platform ios"
+    "build:dev:ios": "eas build --profile development --platform ios",
+    "run:android": "expo run:android",
+    "run:ios": "expo run:ios",
+    "build:sim:ios": "eas build --profile ios-simulator --platform ios",
+    "build:local:android": "eas build --profile development --platform android --local",
+    "build:local:ios": "eas build --profile development --platform ios --local"
   },
   "dependencies": {
     "@fumitakayamada/expo-applovin-max": "^0.1.3",

@@ -8,6 +8,8 @@ Reusable Expo / Unity bases with a shared distant config kit.
 | `expo-utility/` | Expo SDK 54 + Router + Dev Client + AppLovin MAX |
 | `unity-stacker/` | Unity stacker scripts + AppLovin MAX |
 
+Native Metal / SwiftUI experiments live under `apps/shader-pulse/` (not a copy-paste template yet).
+
 ## Workflow
 
 1. Copy `shared/defaults/product*.json` into the app’s bundled config path.

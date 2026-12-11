@@ -15,7 +15,14 @@
     "db:push": "drizzle-kit push",
     "db:pull": "drizzle-kit pull",
     "db:check": "drizzle-kit check",
-    "db:up": "drizzle-kit up"
+    "db:up": "drizzle-kit up",
+    "app": "node scripts/mobile/app.mjs",
+    "app:typecheck": "node scripts/mobile/app.mjs all typecheck",
+    "app:install": "node scripts/mobile/app.mjs all install",
+    "mobile:doctor": "node scripts/mobile/doctor.mjs",
+    "mobile:setup:android": "bash scripts/mobile/setup-android.sh",
+    "mobile:setup:ios": "bash scripts/mobile/setup-ios.sh",
+    "mobile:help": "node scripts/mobile/app.mjs help"
   },
   "dependencies": {
     "@ai-sdk/fireworks": "^0.1.8",

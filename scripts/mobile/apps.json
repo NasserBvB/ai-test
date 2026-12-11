@@ -1,0 +1,89 @@
+{
+  "expoApps": [
+    "focus-utility",
+    "spice-pour",
+    "timber-clear",
+    "shelf-reset",
+    "numberlane-daily"
+  ],
+  "unityApps": ["crate-drop"],
+  "nativeApps": ["shader-pulse"],
+  "aliases": {
+    "focus": "focus-utility",
+    "spice": "spice-pour",
+    "timber": "timber-clear",
+    "shelf": "shelf-reset",
+    "numberlane": "numberlane-daily",
+    "number": "numberlane-daily",
+    "crate": "crate-drop",
+    "shader": "shader-pulse",
+    "pulse": "shader-pulse"
+  },
+  "commands": {
+    "install": {
+      "kind": "expo",
+      "npm": "install",
+      "desc": "Install npm deps for one Expo app"
+    },
+    "env": {
+      "kind": "expo",
+      "npm": null,
+      "desc": "Copy .env.example → .env if missing"
+    },
+    "start": {
+      "kind": "expo",
+      "npm": "start",
+      "desc": "Metro + expo-dev-client (needs a installed native build)"
+    },
+    "web": {
+      "kind": "expo",
+      "npm": "web",
+      "desc": "Quick UI check in the browser (no AppLovin MAX)"
+    },
+    "typecheck": {
+      "kind": "expo",
+      "npm": "typecheck",
+      "desc": "TypeScript check"
+    },
+    "prebuild": {
+      "kind": "expo",
+      "npm": "prebuild",
+      "desc": "Generate ios/ + android/ native projects"
+    },
+    "run:android": {
+      "kind": "expo",
+      "npm": "run:android",
+      "desc": "Local native Android build + install on emulator/device (CLI SDK, no Android Studio)"
+    },
+    "run:ios": {
+      "kind": "expo",
+      "npm": "run:ios",
+      "desc": "Local native iOS build + install on Simulator (needs Xcode CLI)"
+    },
+    "build:dev:android": {
+      "kind": "expo",
+      "npm": "build:dev:android",
+      "desc": "EAS cloud development APK"
+    },
+    "build:dev:ios": {
+      "kind": "expo",
+      "npm": "build:dev:ios",
+      "desc": "EAS cloud development iOS build"
+    },
+    "build:sim:ios": {
+      "kind": "expo",
+      "npm": "build:sim:ios",
+      "desc": "EAS iOS simulator development build"
+    },
+    "build:local:android": {
+      "kind": "expo",
+      "npm": "build:local:android",
+      "desc": "EAS local Android development build (no cloud minutes)"
+    },
+    "build:local:ios": {
+      "kind": "expo",
+      "npm": "build:local:ios",
+      "desc": "EAS local iOS development build (macOS + Xcode)"
+    }
+  }
+}
