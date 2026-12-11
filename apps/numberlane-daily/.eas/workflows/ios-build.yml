@@ -9,4 +9,4 @@ jobs:
     type: build
     params:
       platform: ios
-      profile: development
+      profile: ios-simulator
