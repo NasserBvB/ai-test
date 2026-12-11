@@ -6,14 +6,24 @@ First product app, forked from `templates/expo-utility`.
 - Config: `config/product.json` (+ optional remote URL / env secrets)
 - Monetization: AppLovin MAX (development build required)
 
-## Link + test build
+## Local test (CLI)
+
+From repo root:
+
+```bash
+pnpm app focus install
+pnpm app focus env
+pnpm app focus run:android   # Android SDK CLI — no Android Studio
+pnpm app focus run:ios       # macOS + Xcode
+```
+
+## EAS cloud build
 
 ```bash
 export EXPO_TOKEN=...   # from https://expo.dev/settings/access-tokens
-cd apps/focus-utility
-npm install
-npx --yes eas-cli@latest init
-npx --yes eas-cli@latest build -p android --profile development
+pnpm app focus build:dev:android
+# or: pnpm app focus build:sim:ios
+pnpm app focus start
 ```
 
-Install the APK from the EAS build page, then `npm start` and open the project in the development client.
+See [`docs/local-mobile.md`](../../docs/local-mobile.md).

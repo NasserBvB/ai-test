@@ -19,7 +19,21 @@
 
 Expo and Unity starters with AppLovin MAX wired live under [`templates/`](./templates). Copy one when a morning idea becomes a build.
 
-Product apps live under [`apps/`](./apps): Focus Utility plus Spice Pour, Crate Drop, Timber Clear, Shelf Reset, and Numberlane Daily.
+Product apps live under [`apps/`](./apps): Focus Utility plus Spice Pour, Crate Drop, Timber Clear, Shelf Reset, Numberlane Daily, and the SwiftUI+Metal sandbox Shader Pulse.
+
+### Mobile apps (local CLI)
+
+```bash
+pnpm mobile:doctor
+pnpm mobile:setup:android   # Android SDK command-line tools only (no Android Studio)
+pnpm mobile:setup:ios       # Xcode + simctl (macOS)
+pnpm app list
+pnpm app focus-utility run:android
+pnpm app focus-utility run:ios
+pnpm app shader-pulse open
+```
+
+Full vocabulary: [`docs/local-mobile.md`](./docs/local-mobile.md).
 
 ## Features
 

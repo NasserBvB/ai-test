@@ -15,3 +15,13 @@ npm install
 npx --yes eas-cli@latest init
 npx --yes eas-cli@latest build -p android --profile development
 ```
+
+## Local test (CLI)
+
+```bash
+pnpm app shelf-reset install
+pnpm app shelf-reset env
+pnpm app shelf-reset run:android   # or run:ios on macOS
+```
+
+Docs: [`docs/local-mobile.md`](../../docs/local-mobile.md).

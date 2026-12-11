@@ -15,3 +15,13 @@ npm install
 npx --yes eas-cli@latest init
 npx --yes eas-cli@latest build -p android --profile development
 ```
+
+## Local test (CLI)
+
+```bash
+pnpm app timber-clear install
+pnpm app timber-clear env
+pnpm app timber-clear run:android   # or run:ios on macOS
+```
+
+Docs: [`docs/local-mobile.md`](../../docs/local-mobile.md).

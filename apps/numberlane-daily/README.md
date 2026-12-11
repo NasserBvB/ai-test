@@ -15,3 +15,13 @@ npm install
 npx --yes eas-cli@latest init
 npx --yes eas-cli@latest build -p android --profile development
 ```
+
+## Local test (CLI)
+
+```bash
+pnpm app numberlane-daily install
+pnpm app numberlane-daily env
+pnpm app numberlane-daily run:android   # or run:ios on macOS
+```
+
+Docs: [`docs/local-mobile.md`](../../docs/local-mobile.md).

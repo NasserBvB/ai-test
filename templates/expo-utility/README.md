@@ -13,15 +13,28 @@ Theme, copy, session length, feature flags, and ad placements live in JSON, not 
 
 ## First run
 
+From the **repo root** (preferred):
+
+```bash
+pnpm app <copied-app-name> install
+pnpm app <copied-app-name> env
+pnpm app <copied-app-name> run:android   # or run:ios on macOS
+```
+
+Or inside this folder:
+
 ```bash
 cp .env.example .env
 # fill secrets; optionally set EXPO_PUBLIC_PRODUCT_CONFIG_URL
 
 npm install
-npx expo prebuild
-npx eas build --profile development --platform android
-npm start
+npx expo run:android   # CLI Android SDK — no Android Studio
+# npx expo run:ios     # macOS + Xcode
 ```
+
+Cloud alternative: `npm run build:dev:android` / `build:sim:ios` then `npm start`.
+
+See [`docs/local-mobile.md`](../../docs/local-mobile.md).
 
 ## Layout
 
