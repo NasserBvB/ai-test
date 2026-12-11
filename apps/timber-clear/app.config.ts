@@ -43,6 +43,14 @@ export default ({ config }: ConfigContext): ExpoConfig => ({
     "expo-router",
     "expo-dev-client",
     [
+      "expo-build-properties",
+      {
+        android: {
+          kotlinVersion: "2.3.0",
+        },
+      },
+    ],
+    [
       "@fumitakayamada/expo-applovin-max",
       {
         networks: product.build.mediationNetworks,
